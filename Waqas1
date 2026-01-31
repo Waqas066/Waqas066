@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Store - Premium Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'gold': '#D4AF37',
+                        'charcoal': '#2C2C2C',
+                        'cream': '#FAF9F6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        .image-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .product-card:hover .image-overlay {
+            opacity: 1;
+        }
+        .quick-view-btn {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .product-card:hover .quick-view-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating-badge {
+            animation: float 3s ease-in-out infinite;
+        }
+        .cart-slide {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .cart-slide.open {
+            transform: translateX(0);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-cream font-body text-charcoal overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-gem text-gold text-2xl"></i>
+                    <span class="font-display text-2xl font-bold tracking-wide">LUXE STORE</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-sm font-medium hover:text-gold transition-colors">Home</a>
+                    <a href="#" class="text-sm font-medium hover:text-gold transition-colors">Products</a>
+                    <a href="#" class="text-sm font-medium hover:text-gold transition-colors">About</a>
+                    <a href="#" class="text-sm font-medium hover:text-gold transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button class="hover:text-gold transition-colors"><i class="fas fa-search text-lg"></i></button>
+                    <button class="hover:text-gold transition-colors relative" onclick="toggleCart()">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-gold text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16 fade-in">
+            <h1 class="font-display text-5xl md:text-7xl font-bold mb-6 text-charcoal">
+                Premium Collection
+            </h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                Discover our exclusive selection of handcrafted luxury items designed for the modern connoisseur
+            </p>
+            <div class="mt-8 w-24 h-1 bg-gold mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+            
+            <!-- Product 1 -->
+            <div class="product-card group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl relative fade-in" style="animation-delay: 0.1s;">
+                <div class="relative h-96 overflow-hidden bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80" 
+                         alt="Premium Watch" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute top-4 left-4 floating-badge">
+                        <span class="bg-gold text-white px-4 py-1 rounded-full text-sm font-semibold shadow-lg">Bestseller</span>
+                    </div>
+                    <div class="image-overlay absolute inset-0 flex items-center justify-center">
+                        <button onclick="quickView(1)" class="quick-view-btn bg-white text-charcoal px-8 py-3 rounded-full font-medium hover:bg-gold hover:text-white transition-colors shadow-xl">
+                            Quick View
+                        </button>
+                    </div>
+                    <button onclick="toggleWishlist(1)" class="absolute top-4 right-4 bg-white/90 p-3 rounded-full shadow-md hover:bg-red-50 transition-colors group/heart">
+                        <i class="far fa-heart text-gray-600 group-hover/heart:text-red-500 transition-colors" id="heart-1"></i>
+                    </button>
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <p class="text-sm text-gray-500 uppercase tracking-wider mb-1">Accessories</p>
+                            <h3 class="font-display text-2xl font-bold text-charcoal">Chronos Elite Watch</h3>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-2xl font-bold text-gold">$299</span>
+                            <span class="text-sm text-gray-400 line-through">$399</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Swiss-made precision timepiece with sapphire crystal glass and genuine leather strap. Water-resistant up to 100m.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex space-x-1">
+                            <i class="fas fa-star text-gold"></i>
+                            <i class="fas fa-star text-gold"></i>
+                            <i class="fas fa-star text-gold"></i>
+                            <i class="fas fa-star text-gold"></i>
+                            <i class="fas fa-star-half-alt text-gold"></i>
+                            <span class="text-sm text-gray-500 ml-2">(4.8)</span>
+                        </div>
+                        <button onclick="addToCart(1, 'Chronos Elite Watch', 299)" class="bg-charcoal text-white px-6 py-3 rounded-full hover:bg-gold transition-all duration-300 flex items-center space-x-2 group">
+                            <span>Add to Cart</span>
+                            <i class="fas fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl relative fade-in" style="animation-delay: 0.2s;">
+                <div class="relative h-96 overflow-hidden bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80" 
+                         alt="Premium Headphones" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute top-4 left-4 floating-badge" style="animation-delay: 0.5s;">
+                        <span class="bg-charcoal text-white px-4 py-1 rounded-full text-sm font-semibold shadow-lg">New Arrival</span>
+                    </div>
+                    <div class="image-overlay absolute inset-0 flex items-center justify-center">
+                        <button onclick="quickView(2)" class="quick-view-btn bg-white text-charcoal px-8 py-3 rounded-full font-medium hover:bg-gold hover:text-white transition-colors shadow-xl">
+                            Quick View
+                        </button>
+                    </div>
+                    <button onclick="toggleWishlist(2)" class="absolute top-4 right-4 bg-white/90 p-3 rounded-full shadow-md hover:bg-red-50 transition-colors group/heart">
+                        <i class="far fa-heart text-gray-600 group-hover/heart:text-red-500 transition-colors" id="heart-2"></i>
+                    </button>
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <p class="text-sm text-gray-500 uppercase tracking-wider mb-1">Electronics</p>
+                            <h3 class="font-display text-2xl font-bold text-charcoal">Sonic Pro Headphones</h3>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-2xl font-bold text-gold">$349</span>
+                            <span class="text-sm text-gray-400 line-through">$449</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Active noise cancellation with 40-hour battery life. Premium memory foam ear cushions for all-day comfort.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex space-x-1">
+                            <i class="fas fa-star text-gold"></i>
+                            <i class="fas fa-star text-gold"></i>
+                            <i class="fas fa-star text-gold"></i>
+                            <i class="fas fa-star text-gold"></i>
+                            <i class="fas fa-star text-gold"></i>
+                            <span class="text-sm text-gray-500 ml-2">(5.0)</span>
+                        </div>
+                        <button onclick="addToCart(2, 'Sonic Pro Headphones', 349)" class="bg-charcoal text-white px-6 py-3 rounded-full hover:bg-gold transition-all duration-300 flex items-center space-x-2 group">
+                            <span>Add to Cart</span>
+                            <i class="fas fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="bg-charcoal text-white py-20 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <div class="space-y-4">
+                    <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shipping-fast text-2xl text-white"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold">Free Shipping</h3>
+                    <p class="text-gray-400">Complimentary worldwide delivery on orders over $200</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold">2 Year Warranty</h3>
+                    <p class="text-gray-400">Full coverage warranty on all premium products</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-undo text-2xl text-white"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold">Easy Returns</h3>
+                    <p class="text-gray-400">30-day hassle-free return policy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity duration-300 opacity-0" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-96 bg-white shadow-2xl z-50 cart-slide overflow-y-auto">
+        <div class="p-6 border-b flex justify-between items-center bg-cream">
+            <h2 class="font-display text-2xl font-bold">Your Cart</h2>
+            <button onclick="toggleCart()" class="p-2 hover:bg-gray-200 rounded-full transition-colors">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="p-6 space-y-4 min-h-[300px]">
+            <div class="text-center text-gray-500 mt-20">
+                <i class="fas fa-shopping-bag text-4xl mb-4 text-gray-300"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="border-t p-6 bg-cream absolute bottom-0 w-full">
+            <div class="flex justify-between mb-4 text-lg font-bold">
+                <span>Total</span>
+                <span id="cart-total">$0</span>
+            </div>
+            <button class="w-full bg-charcoal text-white py-4 rounded-full font-semibold hover:bg-gold transition-colors shadow-lg">
+                Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="quick-view-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300" id="modal-content">
+            <div class="grid md:grid-cols-2">
+                <div class="h-96 md:h-auto bg-gray-100">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                </div>
+                <div class="p-8 relative">
+                    <button onclick="closeQuickView()" class="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-full transition-colors">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                    <p id="modal-category" class="text-sm text-gray-500 uppercase tracking-wider mb-2">Category</p>
+                    <h2 id="modal-title" class="font-display text-3xl font-bold mb-4">Product Title</h2>
+                    <div class="flex items-center mb-4 space-x-4">
+                        <span id="modal-price" class="text-3xl font-bold text-gold">$0</span>
+                        <div class="flex text-gold">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p id="modal-desc" class="text-gray-600 mb-6 leading-relaxed">Description</p>
+                    <div class="space-y-4">
+                        <div class="flex space-x-4">
+                            <button class="flex-1 bg-charcoal text-white py-3 rounded-full hover:bg-gold transition-colors font-semibold" onclick="addToCartFromModal()">
+                                Add to Cart
+                            </button>
+                            <button class="p-3 border-2 border-gray-300 rounded-full hover:border-red-500 hover:text-red-500 transition-colors">
+                                <i class="far fa-heart text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-charcoal text-white px-8 py-4 rounded-full shadow-2xl z-50 transition-all duration-300 translate-y-20 opacity-0 flex items-center space-x-3">
+        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+        <span id="toast-message" class="font-medium">Added to cart!</span>
+    </div>
+
+    <script>
+        // Cart State
+        let cart = [];
+        let wishlist = [];
+        let currentModalProduct = null;
+
+        const products = {
+            1: {
+                name: "Chronos Elite Watch",
+                price: 299,
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80",
+                category: "Accessories",
+                description: "Swiss-made precision timepiece with sapphire crystal glass and genuine leather strap. Features automatic movement and water resistance up to 100 meters."
+            },
+            2: {
+                name: "Sonic Pro Headphones",
+                price: 349,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80",
+                category: "Electronics",
+                description: "Premium wireless headphones with industry-leading active noise cancellation. 40-hour battery life, memory foam ear cushions, and high-fidelity audio drivers."
+            }
+        };
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Cart Functions
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            } else {
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                sidebar.classList.add('open');
+            }
+        }
+
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+            
+            updateCartUI();
+            showToast(`${name} added to cart!`);
+            
+            // Animate cart icon
+            const cartBtn = document.querySelector('.fa-shopping-bag').parentElement;
+            cartBtn.classList.add('scale-110');
+            setTimeout(() => cartBtn.classList.remove('scale-110'), 200);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center text-gray-500 mt-20">
+                        <i class="fas fa-shopping-bag text-4xl mb-4 text-gray-300"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                cartTotal.textContent = '$0';
+            } else {
+                let total = 0;
+                cartItems.innerHTML = cart.map(item => {
+                    total += item.price * item.quantity;
+                    return `
+                        <div class="flex items-center space-x-4 bg-gray-50 p-4 rounded-xl">
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-charcoal">${item.name}</h4>
+                                <p class="text-gold font-bold">$${item.price}</p>
+                            </div>
+                            <div class="flex items-center space-x-2 bg-white rounded-full px-3 py-1 shadow-sm">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="text-gray-500 hover:text-charcoal w-6 h-6 flex items-center justify-center">-</button>
+                                <span class="font-semibold w-4 text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="text-gray-500 hover:text-charcoal w-6 h-6 flex items-center justify-center">+</button>
+                            </div>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 p-2">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+                cartTotal.textContent = `$${total}`;
+            }
+        }
+
+        // Quick View Functions
+        function quickView(id) {
+            const product = products[id];
+            currentModalProduct = { id, ...product };
+            
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-price').textContent = `$${product.price}`;
+            document.getElementById('modal-desc').textContent = product.description;
+            
+            const modal = document.getElementById('quick-view-modal');
+            const content = document.getElementById('modal-content');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quick-view-modal');
+            const content = document.getElementById('modal-content');
+            
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function addToCartFromModal() {
+            if (currentModalProduct) {
+                addToCart(currentModalProduct.id, currentModalProduct.name, currentModalProduct.price);
+                closeQuickView();
+            }
+        }
+
+        // Wishlist Function
+        function toggleWishlist(id) {
+            const heart = document.getElementById(`heart-${id}`);
+            const index = wishlist.indexOf(id);
+            
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                heart.classList.remove('fas', 'text-red-500');
+                heart.classList.add('far', 'text-gray-600');
+                showToast('Removed from wishlist');
+            } else {
+                wishlist.push(id);
+                heart.classList.remove('far', 'text-gray-600');
+                heart.classList.add('fas', 'text-red-500');
+                showToast('Added to wishlist!');
+                
+                // Heart animation
+                heart.parentElement.classList.add('scale-125');
+                setTimeout(() => heart.parentElement.classList.remove('scale-125'), 200);
+            }
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Close modal on outside click
+        document.getElementById('quick-view-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeQuickView();
+        });
+    </script>
+</body>
+</html>
